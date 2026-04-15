@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: traffic_violations_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: traffic_violations_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - traffic_network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: traffic_violations_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@traffic.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - traffic_network
+
+volumes:
+  postgres_data:
+
+networks:
+  traffic_network:
+    driver: bridge
+
+# Usage:
+#   docker-compose up -d                # Start services
+#   docker-compose logs -f postgres     # View logs
+#   docker-compose down                 # Stop services
+#   docker-compose down -v              # Stop and remove volumes
+#
+# After starting, PostgreSQL will be available at:
+#   Host: localhost
+#   Port: 5432
+#   User: postgres
+#   Password: password
+#   Database: traffic_violations_db
+#
+# pgAdmin (PostgreSQL GUI) will be available at:
+#   http://localhost:5050
+#   Email: admin@traffic.local
+#   Password: admin

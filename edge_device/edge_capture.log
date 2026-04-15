@@ -1,0 +1,211 @@
+2026-04-15 19:19:38,780 - [INFO] - Starting with config: {'camera_id': 0, 'frame_width': 1280, 'frame_height': 720, 'fps': 30, 'jpeg_quality': 80, 'backend_url': 'http://localhost:8000/receive_frames'}
+2026-04-15 19:19:38,780 - [INFO] - EdgeDeviceCapture initialized: 1280x720 @ 30 FPS
+2026-04-15 19:19:38,781 - [INFO] - Backend URL: http://localhost:8000/receive_frames
+2026-04-15 19:19:38,781 - [INFO] - Camera ID: 0
+2026-04-15 19:19:46,897 - [INFO] - Camera initialized successfully
+2026-04-15 19:19:46,897 - [INFO] - Starting capture and stream loop...
+2026-04-15 19:19:46,897 - [INFO] - Edge device capture started
+2026-04-15 19:19:51,797 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:19:55,952 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:20:00,149 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:20:04,284 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:20:08,388 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:20:12,477 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:20:16,585 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:20:20,744 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:20:24,881 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:20:28,298 - [INFO] - Shutting down...
+2026-04-15 19:20:28,298 - [INFO] - Stopping edge device capture...
+2026-04-15 19:20:28,609 - [INFO] - Final Statistics:
+  Total Frames Captured: 10
+  Dropped Frames: 0
+  Transmission Errors: 9
+2026-04-15 19:20:52,136 - [INFO] - Starting with config: {'camera_id': 0, 'frame_width': 1280, 'frame_height': 720, 'fps': 30, 'jpeg_quality': 80, 'backend_url': 'http://localhost:8000/receive_frames'}
+2026-04-15 19:20:52,138 - [INFO] - EdgeDeviceCapture initialized: 1280x720 @ 30 FPS
+2026-04-15 19:20:52,138 - [INFO] - Backend URL: http://localhost:8000/receive_frames
+2026-04-15 19:20:52,138 - [INFO] - Camera ID: 0
+2026-04-15 19:21:00,053 - [INFO] - Camera initialized successfully
+2026-04-15 19:21:00,054 - [INFO] - Starting capture and stream loop...
+2026-04-15 19:21:00,055 - [INFO] - Edge device capture started
+2026-04-15 19:21:05,098 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:09,246 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:13,373 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:17,491 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:21,605 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:25,752 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:29,865 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:33,969 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:38,092 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:42,233 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:46,337 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:50,472 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:54,601 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:21:58,727 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:22:02,868 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:22:06,993 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:22:11,094 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:22:15,215 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:22:19,351 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:22:23,111 - [INFO] - Shutting down...
+2026-04-15 19:22:23,111 - [INFO] - Stopping edge device capture...
+2026-04-15 19:22:23,432 - [INFO] - Final Statistics:
+  Total Frames Captured: 20
+  Dropped Frames: 0
+  Transmission Errors: 19
+2026-04-15 19:22:26,706 - [INFO] - Starting with config: {'camera_id': 1, 'frame_width': 1280, 'frame_height': 720, 'fps': 30, 'jpeg_quality': 80, 'backend_url': 'http://localhost:8000/receive_frames'}
+2026-04-15 19:22:26,708 - [INFO] - EdgeDeviceCapture initialized: 1280x720 @ 30 FPS
+2026-04-15 19:22:26,709 - [INFO] - Backend URL: http://localhost:8000/receive_frames
+2026-04-15 19:22:26,709 - [INFO] - Camera ID: 1
+2026-04-15 19:22:26,850 - [ERROR] - Failed to open camera 1
+2026-04-15 19:22:26,851 - [ERROR] - Failed to initialize camera
+2026-04-15 19:22:26,851 - [ERROR] - Failed to start capture system
+2026-04-15 19:25:07,997 - [INFO] - Starting with config: {'camera_id': 1, 'frame_width': 1280, 'frame_height': 720, 'fps': 30, 'jpeg_quality': 80, 'backend_url': 'http://localhost:8000/receive_frames'}
+2026-04-15 19:25:07,998 - [INFO] - EdgeDeviceCapture initialized: 1280x720 @ 30 FPS
+2026-04-15 19:25:07,998 - [INFO] - Backend URL: http://localhost:8000/receive_frames
+2026-04-15 19:25:07,998 - [INFO] - Camera ID: 1
+2026-04-15 19:25:10,613 - [INFO] - Camera initialized successfully
+2026-04-15 19:25:10,614 - [INFO] - Starting capture and stream loop...
+2026-04-15 19:25:10,614 - [INFO] - Edge device capture started
+2026-04-15 19:25:15,434 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:19,552 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:23,662 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:27,796 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:31,916 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:36,059 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:40,197 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:44,332 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:48,458 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:52,593 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:25:56,727 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:00,872 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:05,016 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:09,178 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:13,280 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:17,430 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:21,577 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:25,742 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:29,854 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:33,991 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:38,134 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:42,263 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:46,395 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:50,569 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:54,705 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:26:58,823 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:02,965 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:07,075 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:11,228 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:15,354 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:19,503 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:23,632 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:27,746 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:31,890 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:36,040 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:40,153 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:44,285 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:48,412 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:52,542 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:27:56,648 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:00,786 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:04,916 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:09,045 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:13,202 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:17,333 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:21,471 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:25,614 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:29,757 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:33,923 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:38,052 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:42,186 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:46,314 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:50,446 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:54,567 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:28:58,716 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:02,851 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:06,953 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:11,092 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:15,212 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:19,355 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:23,487 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:27,621 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:31,737 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:35,858 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:39,978 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:44,100 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:48,231 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:52,374 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:29:56,485 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:00,610 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:04,766 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:08,884 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:13,017 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:17,136 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:21,246 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:25,382 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:29,492 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:33,617 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:37,742 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:41,854 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:45,974 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:50,141 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:54,292 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:30:58,414 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:02,539 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:06,661 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:10,800 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:14,931 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:19,065 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:23,187 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:27,351 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:31,486 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:35,601 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:39,731 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:43,863 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:47,981 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:52,112 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:31:56,254 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:00,424 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:04,567 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:08,676 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:12,805 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:16,943 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:21,070 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:25,216 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:29,404 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:33,540 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:37,679 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:41,802 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:45,986 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:50,115 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:54,243 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:32:58,365 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:02,507 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:06,654 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:10,800 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:14,945 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:19,076 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:23,237 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:27,358 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:31,516 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:35,650 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:39,765 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:43,893 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:48,020 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:52,162 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:33:56,314 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:00,445 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:04,586 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:08,715 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:12,837 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:16,977 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:21,120 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:25,272 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:29,412 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:33,541 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:37,663 - [WARNING] - Connection error - cannot reach backend
+2026-04-15 19:34:38,772 - [INFO] - Shutting down...
+2026-04-15 19:34:38,773 - [INFO] - Stopping edge device capture...
+2026-04-15 19:34:39,061 - [INFO] - Final Statistics:
+  Total Frames Captured: 138
+  Dropped Frames: 0
+  Transmission Errors: 137
