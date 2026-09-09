@@ -1,0 +1,267 @@
+================================================================
+BIG DATA ANALYTICS - LAB MANUAL
+Command Reference: Lab 1 (Word Count) & Lab 2 (HDFS Java API)
+Environment: Docker Desktop on Windows 10/11, PowerShell
+================================================================
+
+
+================================================================
+LAB 1 - WORD COUNT IN MAPREDUCE (Units 2-3, Java)
+================================================================
+
+--- SETUP ---
+
+# 1. Create a working folder for this lab
+mkdir C:\bda-labs\lab1-wordcount
+cd C:\bda-labs\lab1-wordcount
+
+# 2. Start a Hadoop container (stays running in the background)
+docker run -dit --name hadoop apache/hadoop:3.3.6 bash
+
+# 3. Open a shell inside the container
+docker exec -it hadoop bash
+
+--- THE PROGRAM (run inside the container) ---
+
+# 4. Create WordCount.java
+#    (Instead of nano, you can paste this heredoc directly to create the file)
+cat > WordCount.java << 'EOF'
+import java.io.IOException;
+import java.util.StringTokenizer;
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.Mapper;
+import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class WordCount {
+    public static class TokenizerMapper
+        extends Mapper<Object, Text, Text, IntWritable> {
+        private final static IntWritable one = new IntWritable(1);
+        private Text word = new Text();
+
+        public void map(Object key, Text value, Context context)
+            throws IOException, InterruptedException {
+            StringTokenizer itr = new StringTokenizer(value.toString());
+            while (itr.hasMoreTokens()) {
+                word.set(itr.nextToken().toLowerCase());
+                context.write(word, one);
+            }
+        }
+    }
+
+    public static class IntSumReducer
+        extends Reducer<Text, IntWritable, Text, IntWritable> {
+        private IntWritable result = new IntWritable();
+
+        public void reduce(Text key, Iterable<IntWritable> values, Context context)
+            throws IOException, InterruptedException {
+            int sum = 0;
+            for (IntWritable val : values) {
+                sum += val.get();
+            }
+            result.set(sum);
+            context.write(key, result);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        Configuration conf = new Configuration();
+        Job job = Job.getInstance(conf, "word count");
+        job.setJarByClass(WordCount.class);
+        job.setMapperClass(TokenizerMapper.class);
+        job.setCombinerClass(IntSumReducer.class);
+        job.setReducerClass(IntSumReducer.class);
+        job.setOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+        FileInputFormat.addInputPath(job, new Path(args[0]));
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+        System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+}
+EOF
+
+--- EXECUTION ---
+
+# 5. Create some input text
+mkdir input
+echo "the quick brown fox the lazy dog the fox" > input/file1.txt
+echo "a quick dog and a brown fox jumped" > input/file2.txt
+
+# 6. Compile the program
+export HADOOP_CLASSPATH=$(hadoop classpath)
+mkdir classes
+javac -classpath $HADOOP_CLASSPATH -d classes WordCount.java
+jar -cvf wordcount.jar -C classes .
+
+# 7. Run the job
+hadoop jar wordcount.jar WordCount input output
+
+# 8. View the results
+cat output/part-r-00000
+
+--- OPTIONAL: RE-RUNNING THE JOB ---
+# Hadoop refuses to overwrite an existing output folder
+rm -r output
+hadoop jar wordcount.jar WordCount input output
+
+--- OPTIONAL: EXPERIMENT - TURN THE COMBINER OFF ---
+# Comment out job.setCombinerClass(IntSumReducer.class); in WordCount.java,
+# then recompile and re-run steps 6-7 to compare Combine input/output records.
+
+--- CLEAN UP ---
+
+# 9. Exit the container shell
+exit
+
+# 10. Remove the container (run in PowerShell, not inside the container)
+docker rm -f hadoop
+
+
+================================================================
+LAB 2 - HDFS FILE OPERATIONS WITH THE JAVA FILESYSTEM API
+(Unit 2, Java)
+================================================================
+
+--- SETUP ---
+
+# 1. Create the lab folder
+cd C:\bda-labs
+mkdir lab2-hdfs
+cd lab2-hdfs
+
+# 2. Create docker-compose.yml
+#    (Instead of notepad, you can paste this heredoc directly in PowerShell
+#     using Set-Content, or just create the file with any text editor)
+@'
+services:
+  namenode:
+    image: apache/hadoop:3.3.6
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"
+    env_file: ./config
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+  datanode:
+    image: apache/hadoop:3.3.6
+    command: ["hdfs", "datanode"]
+    env_file: ./config
+'@ | Set-Content -Path docker-compose.yml -Encoding UTF8
+
+# 3. Create the config file
+@'
+CORE-SITE.XML_fs.default.name=hdfs://namenode
+CORE-SITE.XML_fs.defaultFS=hdfs://namenode
+HDFS-SITE.XML_dfs.namenode.rpc-address=namenode:8020
+HDFS-SITE.XML_dfs.replication=1
+'@ | Set-Content -Path config -Encoding UTF8
+
+# 4. Launch and format
+docker compose up -d
+# wait ~15 seconds for the NameNode and DataNode to start
+docker compose exec namenode bash
+
+--- INSIDE THE namenode CONTAINER ---
+
+# 5. Create the student directory on HDFS and verify
+hdfs dfs -mkdir -p /user/student
+hdfs dfs -ls /user
+
+# (Optional) Open the NameNode web UI in a browser: http://localhost:9870
+
+--- THE PROGRAM (run inside the namenode container) ---
+
+# 6. Create HdfsDemo.java
+cat > HdfsDemo.java << 'EOF'
+import java.net.URI;
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.FileStatus;
+import org.apache.hadoop.fs.FileSystem;
+import org.apache.hadoop.fs.FSDataInputStream;
+import org.apache.hadoop.fs.FSDataOutputStream;
+import org.apache.hadoop.fs.Path;
+
+public class HdfsDemo {
+    public static void main(String[] args) throws Exception {
+        String uri = "hdfs://namenode:8020";
+        Configuration conf = new Configuration();
+        FileSystem fs = FileSystem.get(URI.create(uri), conf);
+        Path file = new Path("/user/student/quangle.txt");
+
+        // WRITE: create() gives an output stream
+        FSDataOutputStream out = fs.create(file);
+        out.writeBytes("On the top of the Crumpetty Tree\n");
+        out.writeBytes("The Quangle Wangle sat\n");
+        out.close();
+        System.out.println("Wrote file: " + file);
+
+        // READ + SEEK: open() gives a seekable stream
+        FSDataInputStream in = fs.open(file);
+        byte[] buffer = new byte[32];
+        in.read(buffer);
+        System.out.println("From start : " + new String(buffer).trim());
+
+        in.seek(33);
+        byte[] buf2 = new byte[32];
+        in.read(buf2);
+        System.out.println("After seek : " + new String(buf2).trim());
+        in.close();
+
+        // METADATA: getFileStatus
+        FileStatus st = fs.getFileStatus(file);
+        System.out.println("Length : " + st.getLen() + " bytes");
+        System.out.println("Replication: " + st.getReplication());
+
+        // LIST: listStatus on a directory
+        System.out.println("--- listStatus /user/student ---");
+        for (FileStatus s : fs.listStatus(new Path("/user/student"))) {
+            System.out.println("  " + s.getPath().getName());
+        }
+
+        // GLOB: wildcard matching
+        System.out.println("--- globStatus *.txt ---");
+        for (FileStatus s : fs.globStatus(new Path("/user/student/*.txt"))) {
+            System.out.println("  " + s.getPath().getName());
+        }
+
+        fs.close();
+    }
+}
+EOF
+
+--- EXECUTION ---
+
+# 7. Compile and package
+export HADOOP_CLASSPATH=$(hadoop classpath)
+mkdir classes
+javac -classpath $HADOOP_CLASSPATH -d classes HdfsDemo.java
+jar -cvf hdfsdemo.jar -C classes .
+
+# 8. Run it
+hadoop jar hdfsdemo.jar HdfsDemo
+
+# 9. Confirm the file lives on HDFS
+hdfs dfs -cat /user/student/quangle.txt
+
+# 10. Add a second file and re-run to see listStatus/globStatus pick it up
+echo "hello hdfs" | hdfs dfs -put - /user/student/notes.txt
+hadoop jar hdfsdemo.jar HdfsDemo
+
+--- CLEAN UP ---
+
+# 11. Exit the container shell
+exit
+
+# 12. Stop and remove both containers (run in PowerShell)
+docker compose down
+
+
+================================================================
+END OF COMMAND REFERENCE
+================================================================
